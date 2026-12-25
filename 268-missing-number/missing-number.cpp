@@ -3,14 +3,14 @@ public:
     int missingNumber(vector<int>& nums) {
         int n = nums.size();
 
-        set<int> s;
+        unordered_map<int,int> mp;
 
         for(int i = 0; i < n; i++) {
-            s.insert(nums[i]);
+            mp[nums[i]]=1;
         }
 
         for(int j = 0; j <= n; j++) {
-            if(s.find(j) == s.end()) {
+            if(mp.find(j) == mp.end()) {
                 return j;
             }
         }
