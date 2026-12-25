@@ -2,19 +2,14 @@ class Solution {
 public:
     int missingNumber(vector<int>& nums) {
         int n = nums.size();
-
-        unordered_map<int,int> mp;
-
+        int sum = n * (n+1) /2;
+        
         for(int i = 0; i < n; i++) {
-            mp[nums[i]]=1;
+            sum = sum - nums[i];
         }
 
-        for(int j = 0; j <= n; j++) {
-            if(mp.find(j) == mp.end()) {
-                return j;
-            }
-        }
+        return sum;
 
-        return -1;
+
     }
 };
